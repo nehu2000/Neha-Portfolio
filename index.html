@@ -1,644 +1,931 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neha Bhapkar | QA Engineer & Quality Controller</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brandNavy: '#0B132B',
-                        brandSurface: '#111C38',
-                        brandAccent: '#0EA5E9',
-                        brandTeal: '#14B8A6',
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha Bhapkar | Quality Controller & QA Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#18181B',
+            charcoal: '#0F1115',
+            cardDark: '#171A21',
+          }
         }
-    </script>
-    <style>
-        /* Subtle gradient backdrop & smooth card transitions */
-        .hero-gradient {
-            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.16), transparent 45%),
-                        radial-gradient(circle at bottom left, rgba(20, 184, 166, 0.14), transparent 45%);
-        }
-        .card-hover {
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 32px -12px rgba(14, 165, 233, 0.22);
-            border-color: rgba(14, 165, 233, 0.45);
-        }
-    </style>
+      }
+    };
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="bg-paper text-ink dark:bg-charcoal dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
-    <!-- Toast Notification Banner (Replaces alert() cleanly) -->
-    <div id="copy-toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-900 border border-sky-400/50 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3">
-            <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
-                <i class="fa-solid fa-check"></i>
-            </span>
-            <span id="copy-toast-text" class="text-sm font-medium">Copied to clipboard</span>
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-xl border border-zinc-700/50 dark:border-zinc-300 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 dark:bg-emerald-600 animate-pulse"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/85 dark:bg-charcoal/85 border-b border-zinc-200/80 dark:border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-emerald-500/15 border border-zinc-800 dark:border-emerald-500/40 flex items-center justify-center font-mono text-sm font-semibold text-emerald-400">
+          NB
         </div>
+        <div class="flex flex-col">
+          <span class="font-semibold text-sm tracking-tight text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Neha Bhapkar</span>
+          <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">QA &amp; Quality Control</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+        <a href="#philosophy" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">70/30 Split</a>
+        <a href="#toolkit" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">QA Toolkit</a>
+        <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Case Studies</a>
+        <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-cardDark text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button onclick="copyEmail()" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 text-white text-xs font-medium transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy Email</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-cardDark text-zinc-700 dark:text-zinc-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Top Navigation -->
-    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-white">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 text-slate-950 font-extrabold flex items-center justify-center text-sm">
-                    NB
-                </span>
-                <span>Neha Bhapkar</span>
-            </a>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-paper dark:bg-charcoal px-4 py-4 space-y-2">
+      <a href="#philosophy" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">70/30 QA Split</a>
+      <a href="#toolkit" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Skills &amp; Certifications</a>
+      <a href="#experience" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Experience Timeline</a>
+      <a href="#projects" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Featured Case Studies</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800">Education &amp; Contact</a>
+    </div>
+  </header>
 
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#impact" class="hover:text-sky-400 transition">Impact</a>
-                <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
-                <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-                <a href="#skills" class="hover:text-sky-400 transition">Skills & Certs</a>
-                <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
-            </nav>
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-24">
 
-            <!-- Action & Mobile Button -->
+    <!-- 1. HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Pune, Maharashtra, India • Open to QA &amp; QC Opportunities</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.12]">
+            Neha Bhapkar
+          </h1>
+          <p class="text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300">
+            Quality Controller &amp; QA Engineer
+            <span class="block sm:inline font-mono text-sm sm:text-base text-emerald-700 dark:text-emerald-400 mt-1 sm:mt-0 sm:ml-2">
+              (70% Manual &amp; Data Validation | 30% Test Automation)
+            </span>
+          </p>
+        </div>
+
+        <p class="text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+          Detail-oriented Quality Controller and QA Engineer with <strong class="font-semibold text-zinc-900 dark:text-zinc-200">3+ years of experience</strong> ensuring software reliability and data accuracy. Specializing in thorough manual testing, SQL-driven validation of <strong class="font-semibold text-zinc-900 dark:text-zinc-200">SAP (R/3, ECC, HANA) and non-SAP datasets</strong> inside ViewBOX, API verification, and targeted Selenium WebDriver &amp; Python test automation.
+        </p>
+
+        <!-- Primary & Social CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition-all">
+            View Case Studies
+          </a>
+          <a href="#toolkit" class="px-5 py-3 rounded-xl bg-white dark:bg-cardDark border border-zinc-300 dark:border-zinc-700 hover:border-emerald-500/60 text-zinc-800 dark:text-zinc-200 text-sm font-semibold transition-all">
+            Explore QA Toolkit
+          </a>
+          <button onclick="copyEmail()" type="button" class="px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-sm font-medium transition-all flex items-center gap-2">
+            <span>nehabhapkar1234@gmail.com</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+
+        <!-- External Profile Links -->
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <a href="https://linkedin.com/in/neha-bhapkar-4610751b9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn Profile</span>
+          </a>
+          <span class="text-zinc-300 dark:text-zinc-700">|</span>
+          <a href="https://nehu2000.github.io/Neha-Portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            <span>GitHub Portfolio</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Live QA Inspection Console Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-lg overflow-hidden">
+          <div class="px-4 py-3 bg-zinc-100/80 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">qa_profile_manifest.json</span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5 font-mono text-xs sm:text-[13px]">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <div class="text-zinc-500 dark:text-zinc-400 text-[11px]">MANUAL &amp; DATA QA</div>
+                <div class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">70%</div>
+                <div class="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">SQL, ViewBOX, UAT</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <div class="text-zinc-500 dark:text-zinc-400 text-[11px]">TARGETED AUTOMATION</div>
+                <div class="text-2xl font-bold text-amber-700 dark:text-amber-400 mt-0.5">30%</div>
+                <div class="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">Selenium, Python, API</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+              <div class="flex justify-between">
+                <span class="text-zinc-500">experience_years:</span>
+                <span class="font-semibold">3+ Years</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">current_role:</span>
+                <span class="font-semibold text-emerald-700 dark:text-emerald-400">QC @ AvenDATA</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">data_sources:</span>
+                <span class="text-right">SAP (R/3, ECC, HANA) &amp; Non-SAP</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">certifications:</span>
+                <span class="text-right">ISTQB CTFL, CATFP, 8x Tosca</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <span class="text-emerald-600 dark:text-emerald-400 font-semibold">[SCOPE NOTE]</span> Focused on downstream data reconciliation, custom view accuracy, and functional verification rather than SAP module configuration.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE TESTING PHILOSOPHY & 70/30 SPLIT VISUALIZER -->
+    <section id="philosophy" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">Balanced Quality Strategy</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">Testing Philosophy &amp; 70 / 30 Split</h2>
+        </div>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md">
+          Click any pillar below to inspect how manual intuition, SQL data checks, and selective automation work together.
+        </p>
+      </div>
+
+      <!-- Visual Ratio Bar -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-mono font-semibold">
+            <span class="text-emerald-700 dark:text-emerald-400">70% HUMAN-LED MANUAL &amp; DATA VALIDATION</span>
+            <span class="text-amber-700 dark:text-amber-400">30% AUTOMATION &amp; API CHECKS</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex p-0.5 gap-1">
+            <button onclick="selectPillar('manual')" type="button" title="Manual & Exploratory Testing (40%)" class="h-full bg-emerald-600 hover:bg-emerald-500 rounded-l-full transition-all" style="width: 40%"></button>
+            <button onclick="selectPillar('data')" type="button" title="Data & View Validation (30%)" class="h-full bg-teal-500 hover:bg-teal-400 transition-all" style="width: 30%"></button>
+            <button onclick="selectPillar('api')" type="button" title="API Verification (15%)" class="h-full bg-amber-500 hover:bg-amber-400 transition-all" style="width: 15%"></button>
+            <button onclick="selectPillar('auto')" type="button" title="Selenium & Python Regression (15%)" class="h-full bg-orange-500 hover:bg-orange-400 rounded-r-full transition-all" style="width: 15%"></button>
+          </div>
+        </div>
+
+        <!-- Pillar Selector Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="pillar-tabs">
+          <button onclick="selectPillar('manual')" data-pillar="manual" type="button" class="pillar-btn text-left p-4 rounded-xl border border-emerald-500 bg-emerald-500/10 transition-all">
+            <div class="flex items-center justify-between font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
+              <span>PILLAR 01</span>
+              <span>40%</span>
+            </div>
+            <div class="font-semibold text-sm text-zinc-900 dark:text-white mt-1.5">Manual &amp; Exploratory</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Functional flows, edge cases, UAT &amp; RBAC rules</div>
+          </button>
+
+          <button onclick="selectPillar('data')" data-pillar="data" type="button" class="pillar-btn text-left p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-teal-500/50 bg-zinc-50/50 dark:bg-zinc-900/40 transition-all">
+            <div class="flex items-center justify-between font-mono text-xs text-teal-700 dark:text-teal-400 font-semibold">
+              <span>PILLAR 02</span>
+              <span>30%</span>
+            </div>
+            <div class="font-semibold text-sm text-zinc-900 dark:text-white mt-1.5">Data &amp; View Validation</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">SAP &amp; non-SAP extracts, SQL row counts &amp; filters</div>
+          </button>
+
+          <button onclick="selectPillar('api')" data-pillar="api" type="button" class="pillar-btn text-left p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/50 bg-zinc-50/50 dark:bg-zinc-900/40 transition-all">
+            <div class="flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold">
+              <span>PILLAR 03</span>
+              <span>15%</span>
+            </div>
+            <div class="font-semibold text-sm text-zinc-900 dark:text-white mt-1.5">API Verification</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Postman collections, payloads &amp; status codes</div>
+          </button>
+
+          <button onclick="selectPillar('auto')" data-pillar="auto" type="button" class="pillar-btn text-left p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-orange-500/50 bg-zinc-50/50 dark:bg-zinc-900/40 transition-all">
+            <div class="flex items-center justify-between font-mono text-xs text-orange-700 dark:text-orange-400 font-semibold">
+              <span>PILLAR 04</span>
+              <span>15%</span>
+            </div>
+            <div class="font-semibold text-sm text-zinc-900 dark:text-white mt-1.5">Targeted Automation</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Selenium WebDriver + Python smoke suites</div>
+          </button>
+        </div>
+
+        <!-- Active Pillar Detail Panel -->
+        <div id="pillar-detail" class="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-2">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+              <span id="pillar-badge">CORE STRENGTH • 40% OF WORKFLOW</span>
+            </div>
+            <h3 id="pillar-title" class="text-lg font-bold text-zinc-900 dark:text-white">Manual Functional &amp; Exploratory Testing</h3>
+            <p id="pillar-desc" class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Complex business workflows, Role-Based Access Control (RBAC), and usability quirks require human judgment. I design structured test scenarios, execute end-to-end functional and sanity passes, and uncover subtle edge-case defects that rigid scripts overlook.
+            </p>
+          </div>
+          <div class="space-y-2 border-t md:border-t-0 md:border-l border-zinc-200 dark:border-zinc-800 pt-4 md:pt-0 md:pl-6">
+            <div class="font-mono text-xs text-zinc-500 uppercase">Key Deliverables</div>
+            <ul id="pillar-items" class="space-y-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-medium">
+              <li>• Structured Test Cases &amp; Checklists</li>
+              <li>• Exploratory &amp; Boundary Testing</li>
+              <li>• Reproducible Jira Defect Reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SKILLS & CERTIFICATIONS MATRIX -->
+    <section id="toolkit" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">Capabilities &amp; Credentials</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">QA Toolkit &amp; Certifications Matrix</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="skill-filters">
+          <button onclick="filterSkills('all')" data-filter="all" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-emerald-600 text-white transition-all">All</button>
+          <button onclick="filterSkills('manual')" data-filter="manual" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all">Manual &amp; Data QA</button>
+          <button onclick="filterSkills('automation')" data-filter="automation" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all">Automation &amp; API</button>
+          <button onclick="filterSkills('databases')" data-filter="databases" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all">Databases &amp; Analytics</button>
+          <button onclick="filterSkills('devops')" data-filter="devops" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all">DevOps &amp; Agile</button>
+        </div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Certifications Showcase -->
+      <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Verified Industry Certifications</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Foundational QA methodology credentials and specialized Tricentis Tosca certifications</p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold self-start sm:self-auto">
+            10 Total Credentials
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">
+              ISTQB
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-zinc-900 dark:text-white">ISTQB Certified Tester Foundation Level (CTFL)</div>
+              <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Global standard for software testing fundamentals, test design techniques, and defect management.</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">
+              AGILE
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-zinc-900 dark:text-white">Agile Testing Foundation Professional (CATFP)</div>
+              <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Continuous quality feedback, sprint-level test planning, and cross-functional Agile collaboration.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8x Tricentis Tosca Credentials -->
+        <div class="space-y-2.5 pt-1">
+          <div class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold">
+            8x Tricentis Tosca Certifications
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Automation Specialist Level 1</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Automation Specialist Level 2</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Automation Engineer Level 1</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Test Design Specialist Level 1</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Test Design Specialist Level 2</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">SAP Testing Specialist Level 1</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">Automation Specialist for SAP</span>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300">Tosca Data Integrity Specialist</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE TIMELINE -->
+    <section id="experience" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">Career Track</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">Professional Experience</h2>
+      </div>
+
+      <div class="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-3 sm:ml-4 space-y-6 pl-6 sm:pl-8">
+
+        <!-- Role 1: AvenDATA -->
+        <article class="relative rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-paper dark:ring-charcoal"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Quality Controller</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">Current</span>
+              </div>
+              <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">AvenDATA • Remote (Germany)</p>
+            </div>
             <div class="flex items-center gap-3">
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-md shadow-sky-500/20">
-                    <i class="fa-solid fa-paper-plane text-xs"></i>
-                    <span>Hire / Connect</span>
-                </a>
-                <button id="menu-toggle" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-sky-400">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">May 2026 – Present</span>
+              <button onclick="toggleExp('exp-1', this)" type="button" class="px-3 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:border-emerald-500/50 transition-colors">
+                Collapse
+              </button>
             </div>
+          </div>
+
+          <div id="exp-1" class="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-3">
+            <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Check migrated and archived datasets originating from <strong>SAP (R/3, ECC, HANA)</strong> and <strong>non-SAP systems (Oracle, MS SQL, custom ERPs)</strong> inside ViewBOX, verifying downstream record accuracy rather than SAP system configuration.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Perform manual and exploratory testing on custom views, filter logic, global search behavior, and exported reports against legacy source outputs.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Spot-check row counts, field mappings, Role-Based Access Control (RBAC) permissions, and audit logs, logging reproducible discrepancies in Jira.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Monitor query load times and large-table rendering behavior during QC cycles, flagging slow views for engineering optimization.</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">ViewBOX</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">SAP &amp; Non-SAP Data Checks</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">SQL Reconciliation</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Jira</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 2: TapFin -->
+        <article class="relative rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-paper dark:ring-charcoal"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">QA Engineer</h3>
+              <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">TapFin • Mumbai, India</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">July 2024 – April 2025</span>
+              <button onclick="toggleExp('exp-2', this)" type="button" class="px-3 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:border-emerald-500/50 transition-colors">
+                Collapse
+              </button>
+            </div>
+          </div>
+
+          <div id="exp-2" class="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-3">
+            <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Executed thorough manual functional, regression, and pre-release sanity testing across loans, leases, insurance, customer/fleet management, and EV dashboard workflows.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Built and maintained focused <strong>Selenium WebDriver + Python</strong> regression and smoke scripts (~30% of QA effort) to speed up repetitive release verification.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Validated REST API endpoints, status codes, and JSON payloads using Postman and REST Assured, tracking bugs through closure in Jira and OpenProject.</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Manual QA (70%)</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Selenium &amp; Python (30%)</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Postman</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">REST Assured</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 3: Celebal Technologies -->
+        <article class="relative rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-paper dark:ring-charcoal"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">QA Engineer</h3>
+              <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">Celebal Technologies • Pune, India</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">February 2022 – December 2023</span>
+              <button onclick="toggleExp('exp-3', this)" type="button" class="px-3 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:border-emerald-500/50 transition-colors">
+                Collapse
+              </button>
+            </div>
+          </div>
+
+          <div id="exp-3" class="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-3">
+            <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Authored and executed manual test cases alongside <strong>SQL and Power Query</strong> data reconciliation checks across enterprise analytics and Power BI dashboards.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 mt-1">▹</span>
+                <span>Supported automated smoke checks and coordinated daily QA deliverables and peer reviews across web, API, and BI projects.</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">SQL &amp; Power Query</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Power BI QA</span>
+              <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">Smoke Automation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED QA CASE STUDIES -->
+    <section id="projects" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">Applied Quality Engineering</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">Featured QA Case Studies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Case Study 1 -->
+        <div class="rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">AvenDATA</span>
+              <span class="text-zinc-500">Data &amp; View QC</span>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">ViewBOX Data &amp; View Checking</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Manual and SQL-assisted validation of archived views extracted from SAP and non-SAP databases, ensuring accurate filter logic, column mappings, and export outputs.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-zinc-500">85% Manual / 15% SQL</span>
+            <button onclick="openCaseModal('viewbox')" type="button" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+              <span>Inspect Case</span>
+              <span>→</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-nav" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-2">
-            <a href="#impact" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800 hover:text-sky-400">Impact</a>
-            <a href="#experience" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800 hover:text-sky-400">Experience</a>
-            <a href="#projects" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800 hover:text-sky-400">Projects</a>
-            <a href="#skills" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800 hover:text-sky-400">Skills & Certs</a>
-            <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-400 bg-sky-500/10">Contact</a>
+        <!-- Case Study 2 -->
+        <div class="rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold">TapFin</span>
+              <span class="text-zinc-500">Web &amp; API QA</span>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Customer &amp; EV Dashboard QA</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              End-to-end manual functional testing across financial and fleet workflows paired with Postman API checks and selective Selenium regression scripts.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-zinc-500">70% Manual / 30% Auto</span>
+            <button onclick="openCaseModal('tapfin')" type="button" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+              <span>Inspect Case</span>
+              <span>→</span>
+            </button>
+          </div>
         </div>
-    </header>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section class="hero-gradient pt-16 pb-14 sm:pt-24 sm:pb-20 border-b border-slate-800/60">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl space-y-6">
-                    <!-- Role & Availability Badges -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            QA Engineer & Quality Controller
-                        </span>
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-medium">
-                            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                            Open to Global & Remote Opportunities
-                        </span>
-                    </div>
-
-                    <!-- Headline -->
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                        Ensuring Data Integrity & <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-teal-300">Release Confidence</span> at Scale.
-                    </h1>
-
-                    <!-- Bio Summary -->
-                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-                        I'm <strong class="text-white font-semibold">Neha Bhapkar</strong>, a QA Engineer & Quality Controller with 3+ years of hands-on experience in enterprise data migration validation (SAP R/3, ECC, HANA & SQL), financial product QA, and web/API test automation using Selenium WebDriver, Tricentis Tosca, Python, Postman, and Apache JMeter.
-                    </p>
-
-                    <!-- Quick Action Buttons -->
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-teal-400 hover:from-sky-400 hover:to-teal-300 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
-                            <span>View Key Projects</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </a>
-                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition">
-                            <i class="fa-solid fa-envelope text-sky-400"></i>
-                            <span>Get in Touch</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/neha-bhapkar-4610751b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-sky-400 transition">
-                            <i class="fa-brands fa-linkedin-in text-base"></i>
-                        </a>
-                    </div>
-                </div>
+        <!-- Case Study 3 -->
+        <div class="rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-800 dark:text-teal-300 font-semibold">Celebal Tech</span>
+              <span class="text-zinc-500">BI &amp; Warehouse</span>
             </div>
-        </section>
-
-        <!-- IMPACT METRICS STRIP -->
-        <section id="impact" class="py-12 bg-slate-900/50 border-b border-slate-800/60">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Metric 1 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 card-hover">
-                        <div class="text-3xl sm:text-4xl font-extrabold text-sky-400">60%</div>
-                        <div class="text-sm font-semibold text-white mt-1.5">Testing Efficiency Boost</div>
-                        <p class="text-xs text-slate-400 mt-1.5">Structured test case design & Power Query validation workflows.</p>
-                    </div>
-
-                    <!-- Metric 2 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 card-hover">
-                        <div class="text-3xl sm:text-4xl font-extrabold text-teal-400">-70%</div>
-                        <div class="text-sm font-semibold text-white mt-1.5">Reduction in Production Defects</div>
-                        <p class="text-xs text-slate-400 mt-1.5">Shift-Left testing & Jenkins CI/CD automated smoke suites.</p>
-                    </div>
-
-                    <!-- Metric 3 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 card-hover">
-                        <div class="text-3xl sm:text-4xl font-extrabold text-white">95%</div>
-                        <div class="text-sm font-semibold text-white mt-1.5">Platform Stability</div>
-                        <p class="text-xs text-slate-400 mt-1.5">Financial products, CMS, fleet management & EV dashboards.</p>
-                    </div>
-
-                    <!-- Metric 4 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 card-hover">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">8x Tosca</div>
-                        <div class="text-sm font-semibold text-white mt-1.5">+ ISTQB CTFL & CATFP</div>
-                        <p class="text-xs text-slate-400 mt-1.5">Certified across automation, SAP testing & data integrity.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- INTERACTIVE WORK EXPERIENCE TIMELINE -->
-        <section id="experience" class="py-16 sm:py-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-10">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Career Journey</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Work Experience</h2>
-                    <p class="text-sm text-slate-400 mt-2">Select a role card to expand or highlight key responsibilities.</p>
-                </div>
-
-                <div class="space-y-6">
-                    <!-- Role 1: AvenDATA -->
-                    <div onclick="toggleExpCard(this)" class="exp-card bg-slate-900/85 border border-sky-500/30 rounded-2xl p-6 cursor-pointer card-hover">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-800">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <h3 class="text-lg sm:text-xl font-bold text-white">Quality Controller</h3>
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300">Current Role</span>
-                                </div>
-                                <p class="text-sm font-medium text-teal-400 mt-0.5">AvenDATA • Germany (Remote)</p>
-                            </div>
-                            <span class="text-xs sm:text-sm font-medium text-slate-300 bg-slate-800/90 px-3.5 py-1.5 rounded-xl self-start md:self-auto">
-                                May 2026 – Present
-                            </span>
-                        </div>
-
-                        <ul class="exp-details mt-4 space-y-2.5 text-sm text-slate-300 leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Validated migrated datasets across SAP (R/3, ECC, HANA) and non-SAP platforms (Oracle, MS SQL, custom ERPs) in ViewBOX, ensuring zero data loss and 100% data integrity.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Audited reconstructed reports and custom views for naming conventions, filter logic, and table mappings against legacy system outputs.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Benchmarked view loading times, search indexing, and large-table rendering to resolve query performance bottlenecks prior to client sign-off.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Verified Role-Based Access Control (RBAC), audit logging, and data retention/legal hold rules for strict financial and regulatory compliance.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Role 2: TapFin -->
-                    <div onclick="toggleExpCard(this)" class="exp-card bg-slate-900/85 border border-slate-800 rounded-2xl p-6 cursor-pointer card-hover">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-800">
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-bold text-white">QA Engineer</h3>
-                                <p class="text-sm font-medium text-sky-400 mt-0.5">TapFin • Mumbai</p>
-                            </div>
-                            <span class="text-xs sm:text-sm font-medium text-slate-300 bg-slate-800/90 px-3.5 py-1.5 rounded-xl self-start md:self-auto">
-                                Jul 2024 – Apr 2025
-                            </span>
-                        </div>
-
-                        <ul class="exp-details mt-4 space-y-2.5 text-sm text-slate-300 leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-teal-400 mt-1 text-xs"></i>
-                                <span>Executed end-to-end manual and production sanity testing across financial products (loans, leases, insurance) and core platforms (CMS, Fleet Management, EV Dashboard), raising stability to 95%.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-teal-400 mt-1 text-xs"></i>
-                                <span>Designed automated test scripts using Selenium WebDriver and Python, automating 70% of regression suites and cutting manual effort by 30 hours per sprint.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-teal-400 mt-1 text-xs"></i>
-                                <span>Reduced API response failures by 40% with Postman and REST Assured validation, and accelerated defect resolution by 35% in Jira and OpenProject.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Role 3: Celebal Technologies -->
-                    <div onclick="toggleExpCard(this)" class="exp-card bg-slate-900/85 border border-slate-800 rounded-2xl p-6 cursor-pointer card-hover">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-800">
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-bold text-white">QA Engineer</h3>
-                                <p class="text-sm font-medium text-sky-400 mt-0.5">Celebal Technologies • Pune</p>
-                            </div>
-                            <span class="text-xs sm:text-sm font-medium text-slate-300 bg-slate-800/90 px-3.5 py-1.5 rounded-xl self-start md:self-auto">
-                                Feb 2022 – Dec 2023
-                            </span>
-                        </div>
-
-                        <ul class="exp-details mt-4 space-y-2.5 text-sm text-slate-300 leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Improved testing efficiency by 60% through structured test design and Power Query data validation workflows, and reduced production defects by 70% via Shift-Left testing and Jenkins CI/CD.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Served as Reporting Manager for a 4-member QA team across web, API, and AI projects in banking, finance, and healthcare.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-sky-400 mt-1 text-xs"></i>
-                                <span>Enhanced system scalability by 30% using Apache JMeter load and performance testing under peak traffic scenarios.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FILTERABLE KEY PROJECTS -->
-        <section id="projects" class="py-16 sm:py-20 bg-slate-900/40 border-y border-slate-800/60">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Featured Work</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Key Projects</h2>
-                    </div>
-
-                    <!-- Filter Buttons -->
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="filterProjects('all', this)" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
-                            All Projects
-                        </button>
-                        <button onclick="filterProjects('data', this)" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/40 transition cursor-pointer">
-                            Data & BI
-                        </button>
-                        <button onclick="filterProjects('automation', this)" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/40 transition cursor-pointer">
-                            Automation & Performance
-                        </button>
-                        <button onclick="filterProjects('dashboards', this)" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/40 transition cursor-pointer">
-                            Fleet & Dashboards
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Project 1 -->
-                    <article data-category="data" class="project-card bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-semibold text-sky-400">AvenDATA • May 2026 – Present</span>
-                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs">SAP & Data</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">ViewBOX Testing & View Checking</h3>
-                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                                Validated migrated datasets across SAP (R/3, ECC, HANA) and non-SAP platforms (Oracle, MS SQL, custom ERPs) in ViewBOX. Audited reconstructed reports, table mappings, custom views, search indexing, and large-table rendering performance.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">SAP R/3, ECC, HANA</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Oracle & MS SQL</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">ViewBOX</span>
-                        </div>
-                    </article>
-
-                    <!-- Project 2 -->
-                    <article data-category="automation" class="project-card bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-semibold text-teal-400">TapFin • Jul 2024 – Apr 2025</span>
-                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs">Automation & Load</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">Customer Operating System (COS) & CMS</h3>
-                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                                Developed and executed automated functional and regression test scripts using Selenium WebDriver to accelerate test coverage, while benchmarking throughput bottlenecks with Apache JMeter for multi-tenant scalability.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Selenium WebDriver</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Apache JMeter</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Multi-Tenant QA</span>
-                        </div>
-                    </article>
-
-                    <!-- Project 3 -->
-                    <article data-category="data automation" class="project-card bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-semibold text-sky-400">Celebal Technologies • Feb 2022 – Dec 2023</span>
-                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs">Data Warehouse & BI</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">Tata Starbucks Modern Data Warehouse Implementation</h3>
-                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                                Conducted end-to-end functional and data validation testing across client Sales, Performance, and Retail dashboards. Automated Power BI report regression testing using Selenium and Python, reducing manual validation time by 40%.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Power BI</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Selenium & Python</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Data Validation</span>
-                        </div>
-                    </article>
-
-                    <!-- Project 4 -->
-                    <article data-category="dashboards automation" class="project-card bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-semibold text-teal-400">TapFin • Jul 2024 – Apr 2025</span>
-                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs">Real-Time Telemetry</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white">EV Stack (Fleet & Custom Dashboards)</h3>
-                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-                                Verified dynamic chart generation (pie, column, line, and fleet map) driven by custom parameters. Tested real-time WebSocket connections via browser DevTools and inspected API payloads for integration accuracy.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">WebSockets</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">Browser DevTools</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-800/90">API Payloads</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- TECHNICAL SKILLS & CERTIFICATIONS -->
-        <section id="skills" class="py-16 sm:py-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Capabilities</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Technical Skills</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Skill Group 1 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
-                            <i class="fa-solid fa-robot text-sky-400"></i>
-                            Testing Tools & Frameworks
-                        </h3>
-                        <div class="flex flex-wrap gap-2 text-xs text-slate-200">
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Selenium WebDriver</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Tricentis Tosca</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Postman</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">JMeter</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">LoadRunner</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Appium</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">BrowserStack</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Cucumber</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">REST Assured</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Cypress</span>
-                        </div>
-                    </div>
-
-                    <!-- Skill Group 2 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
-                            <i class="fa-solid fa-code text-teal-400"></i>
-                            Programming, SQL & Data
-                        </h3>
-                        <div class="flex flex-wrap gap-2 text-xs text-slate-200">
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Python</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Core Java</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">SQL (Oracle, MS SQL, MySQL)</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Power Query</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Power BI</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Data Validation</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">ETL Testing</span>
-                        </div>
-                    </div>
-
-                    <!-- Skill Group 3 -->
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
-                            <i class="fa-solid fa-vial-circle-check text-sky-400"></i>
-                            Methodologies & DevOps
-                        </h3>
-                        <div class="flex flex-wrap gap-2 text-xs text-slate-200">
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Functional & Regression</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Manual, Sanity & UAT</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">UI/UX, API & Mobile</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Load & Accessibility</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Jenkins & Git</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Jira & OpenProject</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-slate-800">Agile & Scrum</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Domain Expertise Pill Strip -->
-                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Domain Expertise</h3>
-                    <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm text-slate-300">
-                        <span class="px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-200">SAP Data Migration (R/3, ECC, HANA)</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-200">Financial Products (Loans, Leases, Insurance)</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700">Healthcare</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700">AI & Chatbot Systems</span>
-                    </div>
-                </div>
-
-                <!-- Certifications & Education Grid -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
-                    <!-- Certifications (8 cols) -->
-                    <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
-                        <h3 class="text-xl font-bold text-white flex items-center gap-2.5 mb-5">
-                            <i class="fa-solid fa-award text-sky-400"></i>
-                            Certifications
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 font-medium text-white">
-                                ISTQB Certified Tester Foundation Level (CTFL)
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/70 font-medium text-white">
-                                Agile Testing Foundation Professional (CATFP)
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Automation Specialist Level 1</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Automation Specialist Level 2</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Automation Engineer Level 1</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Test Design Specialist Level 1</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Test Design Specialist Level 2</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca SAP Testing Specialist Level 1</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Automation Specialist for SAP</div>
-                            <div class="p-3 rounded-xl bg-slate-800/50 text-slate-200">Tosca Data Integrity Specialist</div>
-                        </div>
-                    </div>
-
-                    <!-- Education (4 cols) -->
-                    <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2.5 mb-5">
-                                <i class="fa-solid fa-graduation-cap text-teal-400"></i>
-                                Education
-                            </h3>
-                            <span class="inline-block px-3 py-1 rounded-lg bg-teal-500/15 text-teal-300 text-xs font-semibold mb-3">
-                                Graduated: May 2022
-                            </span>
-                            <h4 class="text-lg font-bold text-white leading-snug">
-                                Bachelor of Engineering (B.E.) in Computer Science
-                            </h4>
-                            <p class="text-sm text-slate-300 mt-2">
-                                Sanjivani College of Engineering, Kopargaon
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-                            <span class="text-xs uppercase tracking-wider text-slate-400">Academic Score</span>
-                            <span class="text-lg font-extrabold text-sky-400">CGPA: 8.33 / 10</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="py-16 sm:py-20 bg-slate-900/50 border-t border-slate-800/60">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-gradient-to-br from-slate-900 to-slate-900/90 border border-sky-500/30 rounded-3xl p-8 sm:p-10">
-                    <div class="max-w-2xl mb-8">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Contact</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Let's Connect</h2>
-                        <p class="text-sm sm:text-base text-slate-300 mt-2">
-                            Reach out directly via email, phone, or LinkedIn for QA engineering, quality control, or data validation opportunities.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Email -->
-                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <span class="text-xs text-slate-400 block">Email</span>
-                                <a href="mailto:nehabhapkar1234@gmail.com" class="text-sm font-semibold text-white hover:text-sky-400 truncate block">
-                                    nehabhapkar1234@gmail.com
-                                </a>
-                            </div>
-                            <button onclick="copyToClipboard('nehabhapkar1234@gmail.com', 'Email copied!')" aria-label="Copy Email" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-semibold transition shrink-0 cursor-pointer">
-                                Copy
-                            </button>
-                        </div>
-
-                        <!-- Phone -->
-                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Phone</span>
-                                <a href="tel:+917057712114" class="text-sm font-semibold text-white hover:text-teal-400 block">
-                                    +91-7057712114
-                                </a>
-                            </div>
-                            <button onclick="copyToClipboard('+91-7057712114', 'Phone number copied!')" aria-label="Copy Phone" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-teal-400 hover:text-slate-950 text-xs font-semibold transition shrink-0 cursor-pointer">
-                                Copy
-                            </button>
-                        </div>
-
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/neha-bhapkar-4610751b9/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 flex items-center justify-between gap-2 transition">
-                            <div class="min-w-0">
-                                <span class="text-xs text-sky-300 block">LinkedIn</span>
-                                <span class="text-sm font-semibold text-white truncate block">
-                                    linkedin.com/in/neha-bhapkar-4610751b9
-                                </span>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-sky-400 shrink-0"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-slate-800/80 text-center sm:text-left">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <span>© <span id="year"></span> Neha Bhapkar. All rights reserved.</span>
-            <span>QA Engineer & Quality Controller • ISTQB CTFL, CATFP & 8x Tosca Certified</span>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Modern Data Warehouse &amp; BI Validation</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Data accuracy and KPI reconciliation across Power BI retail and sales dashboards using SQL queries and Power Query transformations.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-zinc-500">75% Manual / 25% Auto</span>
+            <button onclick="openCaseModal('celebal')" type="button" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+              <span>Inspect Case</span>
+              <span>→</span>
+            </button>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // Set current year dynamically
-        document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- 6. EDUCATION & CONTACT SECTION -->
+    <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Education & Direct Contact Details -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">Academic Foundation &amp; Reach Out</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">Education &amp; Contact</h2>
+        </div>
 
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileNav = document.getElementById('mobile-nav');
-        menuToggle.addEventListener('click', () => {
-            mobileNav.classList.toggle('hidden');
-        });
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileNav.classList.add('hidden'));
-        });
+        <!-- Education Card -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">BACHELOR OF ENGINEERING</div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white">B.E. in Computer Science</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">Sanjivani College of Engineering, Kopargaon</p>
+          <div class="pt-2 flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 border-t border-zinc-100 dark:border-zinc-800">
+            <span>Graduated: May 2022</span>
+            <span class="font-semibold text-zinc-800 dark:text-zinc-200">CGPA: 8.33 / 10</span>
+          </div>
+        </div>
 
-        // Interactive experience card highlight
-        function toggleExpCard(card) {
-            document.querySelectorAll('.exp-card').forEach(c => {
-                c.classList.remove('ring-2', 'ring-sky-400/50');
-            });
-            card.classList.add('ring-2', 'ring-sky-400/50');
-        }
+        <!-- Direct Contact Cards -->
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono text-zinc-500">EMAIL</div>
+              <div class="text-sm font-semibold text-zinc-900 dark:text-white break-all">nehabhapkar1234@gmail.com</div>
+            </div>
+            <button onclick="copyEmail()" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold shrink-0 transition-colors">
+              Copy
+            </button>
+          </div>
 
-        // Filterable projects
-        function filterProjects(category, activeBtn) {
-            document.querySelectorAll('.project-filter-btn').forEach(btn => {
-                btn.className = 'project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/40 transition cursor-pointer';
-            });
-            activeBtn.className = 'project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+          <div class="p-4 rounded-xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono text-zinc-500">PHONE / WHATSAPP</div>
+              <a href="tel:+917057712114" class="text-sm font-semibold text-zinc-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400">+91-7057712114</a>
+            </div>
+            <span class="text-xs font-mono text-zinc-500">Pune, IN</span>
+          </div>
 
-            document.querySelectorAll('.project-card').forEach(card => {
-                const categories = card.getAttribute('data-category').split(' ');
-                if (category === 'all' || categories.includes(category)) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
+          <div class="p-4 rounded-xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono text-zinc-500">LINKEDIN</div>
+              <a href="https://linkedin.com/in/neha-bhapkar-4610751b9" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+                linkedin.com/in/neha-bhapkar-4610751b9
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        // Clipboard helper with toast feedback
-        let toastTimer;
-        function copyToClipboard(text, message) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-            } catch (e) {
-                // Fallback handled silently
-            }
-            document.body.removeChild(temp);
+      <!-- Right Column: Interactive Message Form -->
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Send a Direct Message</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Have a QA Engineer, Quality Controller, or data validation role in mind? Drop a note below.</p>
+          </div>
 
-            const toast = document.getElementById('copy-toast');
-            document.getElementById('copy-toast-text').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
-        }
-    </script>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Your Name</label>
+              <input id="sender-name" type="text" required placeholder="Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="sender-email" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Your Email</label>
+              <input id="sender-email" type="email" required placeholder="priya@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiry-type" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Topic</label>
+            <select id="inquiry-type" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-emerald-500">
+              <option value="QA Engineer / Manual + Automation Role">QA Engineer (Manual + Automation) Opportunity</option>
+              <option value="Quality Controller / Data Validation Role">Quality Controller / Data Validation Role</option>
+              <option value="Interview Request">Schedule an Interview</option>
+              <option value="General Networking">General Networking</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sender-message" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Message</label>
+            <textarea id="sender-message" rows="4" required placeholder="Hi Neha, we reviewed your profile and would love to discuss a QA opportunity..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span class="text-xs text-zinc-500 dark:text-zinc-400">Opens a pre-filled email draft or logs your message locally.</span>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all shadow-sm">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div>© 2026 Neha Bhapkar • Quality Controller &amp; QA Engineer</div>
+      <div class="font-mono">70% Manual &amp; Data QA • 30% Test Automation • Pune, India</div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <span id="modal-org" class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">CASE STUDY</span>
+        <button onclick="closeCaseModal()" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <h3 id="modal-title" class="text-xl font-bold text-zinc-900 dark:text-white">Project Title</h3>
+        <p id="modal-summary" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+
+        <div class="space-y-2">
+          <div class="font-mono text-xs font-semibold uppercase text-zinc-500">QA Approach &amp; Verification Steps</div>
+          <ul id="modal-steps" class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300"></ul>
+        </div>
+
+        <div class="pt-2">
+          <div class="font-mono text-xs font-semibold uppercase text-zinc-500 mb-2">Tools &amp; Methods Used</div>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Toast Helper (No alert() used)
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // 2. Copy Email via execCommand fallback for iFrame safety
+    function copyEmail() {
+      const email = 'nehabhapkar1234@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + email);
+      } catch (err) {
+        showToast('Email: ' + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 3. Dark / Light Theme Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // 4. Mobile Nav Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 5. Interactive Testing Philosophy Pillars
+    const pillarData = {
+      manual: {
+        badge: 'PILLAR 01 • 40% OF EFFORT',
+        title: 'Manual Functional & Exploratory Testing',
+        desc: 'Complex business workflows, Role-Based Access Control (RBAC), and usability quirks require human judgment. I design structured test scenarios, execute end-to-end functional and sanity passes, and uncover subtle edge-case defects that rigid scripts overlook.',
+        items: ['• Structured Test Cases & Checklists', '• Exploratory & Boundary Testing', '• Reproducible Jira Defect Reports']
+      },
+      data: {
+        badge: 'PILLAR 02 • 30% OF EFFORT',
+        title: 'Data & View Validation (SAP & Non-SAP Sources)',
+        desc: 'Working with data extracted from SAP (R/3, ECC, HANA) and non-SAP databases (Oracle, MS SQL), I focus on downstream verification inside ViewBOX—checking row counts, custom filter logic, field mappings, and exported reports against source extracts.',
+        items: ['• Source-to-Target Row Count Checks', '• Custom View & Filter Logic Auditing', '• Report Export & Audit Log Verification']
+      },
+      api: {
+        badge: 'PILLAR 03 • 15% OF EFFORT',
+        title: 'REST API & Payload Verification',
+        desc: 'Before UI layers stabilize, I validate backend endpoints using Postman and REST Assured—verifying HTTP status codes, authentication headers, error handling, and JSON schema accuracy across financial and telemetry services.',
+        items: ['• Postman Regression Collections', '• Status Code & Schema Validation', '• Negative & Auth Token Checks']
+      },
+      auto: {
+        badge: 'PILLAR 04 • 15% OF EFFORT',
+        title: 'Targeted Selenium & Python Automation',
+        desc: 'Rather than automating unstable features prematurely, I maintain focused Selenium WebDriver and Python scripts for high-value smoke and regression paths—saving repetitive manual effort during sprint releases.',
+        items: ['• High-Priority Smoke & Sanity Suites', '• Maintainable Page-Object Scripts', '• Fast Pre-Release Regression Checks']
+      }
+    };
+
+    function selectPillar(key) {
+      const data = pillarData[key];
+      if (!data) return;
+      document.getElementById('pillar-badge').textContent = data.badge;
+      document.getElementById('pillar-title').textContent = data.title;
+      document.getElementById('pillar-desc').textContent = data.desc;
+      document.getElementById('pillar-items').innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
+
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-pillar') === key;
+        btn.classList.toggle('border-emerald-500', isSelected);
+        btn.classList.toggle('bg-emerald-500/10', isSelected);
+        btn.classList.toggle('border-zinc-200', !isSelected);
+        btn.classList.toggle('dark:border-zinc-800', !isSelected);
+      });
+    }
+
+    // 6. Skills Matrix Data & Filter
+    const skillsList = [
+      { name: 'Manual Testing', cat: 'manual', level: 'Primary (70%)', desc: 'End-to-end test execution, scenario design & edge-case analysis' },
+      { name: 'Functional & Regression', cat: 'manual', level: 'Core', desc: 'Release stability verification across web, finance & archive platforms' },
+      { name: 'Sanity & Smoke Testing', cat: 'manual', level: 'Core', desc: 'Rapid build health verification prior to full test cycles' },
+      { name: 'Data & View Validation', cat: 'manual', level: 'Core', desc: 'Reconciling SAP & non-SAP extracted views, filters & report outputs' },
+      { name: 'Exploratory & UAT', cat: 'manual', level: 'Core', desc: 'Unscripted defect discovery and stakeholder acceptance support' },
+      { name: 'Defect Lifecycle', cat: 'manual', level: 'Core', desc: 'Root-cause isolation, evidence capture & triage through closure' },
+
+      { name: 'Selenium WebDriver', cat: 'automation', level: 'Targeted (30%)', desc: 'Browser regression & smoke test scripts for stable workflows' },
+      { name: 'Python', cat: 'automation', level: 'Targeted (30%)', desc: 'Test scripting, data comparison helpers & Selenium suites' },
+      { name: 'Postman', cat: 'automation', level: 'Core', desc: 'REST API endpoint validation, environments & payload assertions' },
+      { name: 'REST Assured', cat: 'automation', level: 'Working', desc: 'Automated API status and response verification' },
+      { name: 'Tricentis Tosca', cat: 'automation', level: 'Familiar', desc: 'Certified across test design, SAP testing & data integrity concepts' },
+      { name: 'Apache JMeter', cat: 'automation', level: 'Basic', desc: 'Baseline response time checks and load observation' },
+
+      { name: 'SQL (Oracle, MS SQL, MySQL)', cat: 'databases', level: 'Core', desc: 'Joins, row-count checks, filter validation & data reconciliation' },
+      { name: 'Power Query', cat: 'databases', level: 'Working', desc: 'Source-to-target data shaping and validation checks' },
+      { name: 'Power BI', cat: 'databases', level: 'Working', desc: 'KPI, filter, and visual report accuracy verification' },
+
+      { name: 'Jira & OpenProject', cat: 'devops', level: 'Core', desc: 'Defect tracking, sprint boards & QA status reporting' },
+      { name: 'Git', cat: 'devops', level: 'Working', desc: 'Version control for test scripts and QA documentation' },
+      { name: 'Agile / Scrum & SDLC', cat: 'devops', level: 'Core', desc: 'Sprint ceremonies, Shift-Left reviews & release sign-offs' }
+    ];
+
+    function filterSkills(category) {
+      const grid = document.getElementById('skills-grid');
+      const filtered = category === 'all' ? skillsList : skillsList.filter(s => s.cat === category);
+
+      grid.innerHTML = filtered.map(skill => `
+        <div class="p-4 rounded-xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-semibold text-sm text-zinc-900 dark:text-white">${skill.name}</h3>
+            <span class="px-2 py-0.5 rounded font-mono text-[10px] bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 shrink-0">${skill.level}</span>
+          </div>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${skill.desc}</p>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === category;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 dark:bg-emerald-600 text-white transition-all'
+          : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-cardDark border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 transition-all';
+      });
+    }
+    filterSkills('all');
+
+    // 7. Experience Expand/Collapse
+    function toggleExp(id, btn) {
+      const el = document.getElementById(id);
+      const isHidden = el.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Expand' : 'Collapse';
+    }
+
+    // 8. Case Study Modal Logic
+    const caseDetails = {
+      viewbox: {
+        org: 'AVENDATA • QUALITY CONTROLLER',
+        title: 'ViewBOX Data & View Checking',
+        summary: 'Validated archived datasets and reconstructed legacy views coming from SAP (R/3, ECC, HANA) and non-SAP databases (Oracle, MS SQL, custom ERPs) inside the ViewBOX platform.',
+        steps: [
+          'Reconciled row counts, column mappings, and data types between source extracts and ViewBOX archive views.',
+          'Tested custom filter conditions, multi-criteria search queries, and exported audit reports for completeness.',
+          'Verified Role-Based Access Control (RBAC) visibility and audit log entries for compliance readiness.',
+          'Documented slow-rendering views on large tables and logged clear defect tickets with SQL evidence in Jira.'
+        ],
+        tags: ['ViewBOX', 'SAP & Non-SAP Extracts', 'SQL Verification', 'Manual & Exploratory QA', 'RBAC', 'Jira']
+      },
+      tapfin: {
+        org: 'TAPFIN • QA ENGINEER',
+        title: 'Customer & EV Dashboard QA',
+        summary: 'Led balanced QA delivery (70% manual / 30% automation) across Customer Operating System (COS), loan/lease workflows, and live EV fleet dashboards.',
+        steps: [
+          'Executed end-to-end manual test cases covering loan origination, lease lifecycle, and fleet management UI flows.',
+          'Maintained Selenium WebDriver + Python scripts for critical smoke and regression journeys prior to sprint releases.',
+          'Verified REST API payloads and WebSocket/telemetry updates using Postman and browser DevTools.'
+        ],
+        tags: ['Manual Functional QA', 'Selenium WebDriver', 'Python', 'Postman', 'REST Assured', 'Jira & OpenProject']
+      },
+      celebal: {
+        org: 'CELEBAL TECHNOLOGIES • QA ENGINEER',
+        title: 'Modern Data Warehouse & BI Validation',
+        summary: 'Performed source-to-report data validation across retail and sales analytics dashboards built on modern data warehouse pipelines.',
+        steps: [
+          'Wrote SQL and Power Query validation checks to compare warehouse tables against Power BI dashboard KPIs.',
+          'Tested dashboard slicers, drill-downs, and role permissions manually before stakeholder UAT.',
+          'Built lightweight Selenium smoke checks to verify dashboard availability after deployments.'
+        ],
+        tags: ['SQL', 'Power Query', 'Power BI QA', 'Manual Test Design', 'Smoke Automation']
+      }
+    };
+
+    function openCaseModal(key) {
+      const item = caseDetails[key];
+      if (!item) return;
+      document.getElementById('modal-org').textContent = item.org;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-summary').textContent = item.summary;
+      document.getElementById('modal-steps').innerHTML = item.steps.map(s => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-1">✓</span><span>${s}</span></li>`).join('');
+      document.getElementById('modal-tags').innerHTML = item.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300">${t}</span>`).join('');
+
+      const modal = document.getElementById('case-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('case-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('case-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'case-modal') closeCaseModal();
+    });
+
+    // 9. Contact Form Handler
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const topic = document.getElementById('inquiry-type').value;
+      const msg = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${topic} — from ${name}`);
+      const body = encodeURIComponent(`Hi Neha,\n\n${msg}\n\nBest regards,\n${name} (${email})`);
+      showToast('Message prepared! Opening your mail client...');
+      window.location.href = `mailto:nehabhapkar1234@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
